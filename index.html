@@ -275,6 +275,74 @@
       background: var(--purple-soft);
     }
 
+    .app-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .app-icon.green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .app-icon.purple {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .app-icon.yellow {
+      background: var(--yellow-soft);
+      color: var(--yellow);
+    }
+
+    .app-icon.red {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .app-icon svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .row-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .row-icon {
+      flex: 0 0 auto;
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 13px;
+      background: #f2f4f6;
+      color: var(--blue);
+    }
+
+    .row-icon svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
     .quick-label {
       color: var(--muted);
       font-size: 13px;
@@ -797,21 +865,25 @@
 
       <div class="quick-grid">
         <div class="quick-card wide">
+          <span class="app-icon"><svg viewBox="0 0 24 24"><path d="M12 8v5l3 2"/><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span>
           <div class="quick-label">하루에 쓸 수 있는 돈</div>
           <div class="quick-value" id="dailySpendable">0원</div>
           <div class="quick-desc">이번 달 남은 일수 기준으로 계산했어요.</div>
         </div>
         <div class="quick-card">
+          <span class="app-icon green"><svg viewBox="0 0 24 24"><path d="M5 12c0-4 3-7 7-7s7 3 7 7-3 7-7 7-7-3-7-7Z"/><path d="M9 12l2 2 4-5"/></svg></span>
           <div class="quick-label">저축률</div>
           <div class="quick-value" id="savingRate">0%</div>
           <div class="quick-desc">월급 대비 목표 저축 비율</div>
         </div>
         <div class="quick-card">
+          <span class="app-icon yellow"><svg viewBox="0 0 24 24"><path d="M7 3h10v18H7z"/><path d="M10 7h4"/><path d="M10 11h4"/><path d="10 15h2"/></svg></span>
           <div class="quick-label">고정비</div>
           <div class="quick-value" id="fixedTotalHome">0원</div>
           <div class="quick-desc">기본·구독·고양이·추가 지출 포함</div>
         </div>
         <div class="quick-card purple wide">
+          <span class="app-icon purple"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10.5V20h11V10.5"/><path d="M9.5 20v-5h5v5"/></svg></span>
           <div class="quick-label">이사 준비금</div>
           <div class="quick-value" id="movingReadyHome">0원</div>
           <div class="quick-desc" id="movingShortageHome">이사 탭에서 목표 예산과 적금 현황을 관리해요.</div>
@@ -826,44 +898,38 @@
       <div class="list-card">
         <div class="money-row">
           <div>
-            <div class="row-label">세후 월급</div>
-            <div class="row-helper">실수령액</div>
-          </div>
+            <div class="row-title-wrap"><span class="row-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><path d="M8 12h.01"/><path d="M16 12h.01"/><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg></span><div><div class="row-label">세후 월급</div>
+            <div class="row-helper">실수령액</div></div></div>
           <input class="money-input" id="income" inputmode="numeric" data-money />
         </div>
         <div class="money-row">
           <div>
-            <div class="row-label">목표 저축</div>
-            <div class="row-helper">먼저 빼둘 금액</div>
-          </div>
+            <div class="row-title-wrap"><span class="row-icon"><svg viewBox="0 0 24 24"><path d="M5 10h14v9H5z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg></span><div><div class="row-label">목표 저축</div>
+            <div class="row-helper">먼저 빼둘 금액</div></div></div>
           <input class="money-input" id="saving" inputmode="numeric" data-money />
         </div>
         <div class="money-row">
           <div>
-            <div class="row-label">기본 고정비</div>
-            <div class="row-helper">월세·관리비 등</div>
-          </div>
+            <div class="row-title-wrap"><span class="row-icon"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.2-2 1.2-2-1.2-2 1.2-2-1.2L6 21V3Z"/><path d="M9 8h6"/><path d="M9 12h6"/></svg></span><div><div class="row-label">기본 고정비</div>
+            <div class="row-helper">월세·관리비 등</div></div></div>
           <input class="money-input" id="fixed" inputmode="numeric" data-money />
         </div>
         <div class="money-row">
           <div>
-            <div class="row-label">구독료</div>
-            <div class="row-helper">정기결제 합계</div>
-          </div>
+            <div class="row-title-wrap"><span class="row-icon"><svg viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/><path d="M4 10V5a1 1 0 0 1 1-1h5"/><path d="M20 14v5a1 1 0 0 1-1 1h-5"/></svg></span><div><div class="row-label">구독료</div>
+            <div class="row-helper">정기결제 합계</div></div></div>
           <input class="money-input" id="subscriptions" inputmode="numeric" data-money />
         </div>
         <div class="money-row">
           <div>
-            <div class="row-label">고양이 예산</div>
-            <div class="row-helper">사료·모래·병원 등</div>
-          </div>
+            <div class="row-title-wrap"><span class="row-icon"><svg viewBox="0 0 24 24"><path d="M5 11 4 5l5 3"/><path d="m19 11 1-6-5 3"/><path d="M7 12a5 5 0 0 0 10 0"/><path d="M9 13h.01"/><path d="M15 13h.01"/><path d="M12 15v1"/></svg></span><div><div class="row-label">고양이 예산</div>
+            <div class="row-helper">사료·모래·병원 등</div></div></div>
           <input class="money-input" id="catBudget" inputmode="numeric" data-money />
         </div>
         <div class="money-row">
           <div>
-            <div class="row-label">남은 일수</div>
-            <div class="row-helper">하루 예산 계산용</div>
-          </div>
+            <div class="row-title-wrap"><span class="row-icon"><svg viewBox="0 0 24 24"><path d="M7 3v3"/><path d="M17 3v3"/><path d="M4 8h16"/><path d="M5 5h14v16H5z"/></svg></span><div><div class="row-label">남은 일수</div>
+            <div class="row-helper">하루 예산 계산용</div></div></div>
           <input class="money-input" id="daysLeft" inputmode="numeric" />
         </div>
       </div>
