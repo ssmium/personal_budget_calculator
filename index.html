@@ -886,11 +886,11 @@
 
     <section class="section" id="moving">
       <h1 class="section-title">이사 준비금</h1>
-      <p class="section-desc">지금 모으고 있는 적금과 예상 이사비용을 비교해서 부족액을 확인합니다.</p>
+      <p class="section-desc">대출금, 기존 보증금, 적금을 합친 금액에서 새 집 목표 보증금과 중개비·이사비를 차감해 실제 부족액을 확인합니다.</p>
 
       <div class="hero-card moving">
         <div class="eyebrow purple">이사비용 체크</div>
-        <div class="hero-label">현재 준비한 금액</div>
+        <div class="hero-label">현재 확보 가능한 총 자금</div>
         <div class="hero-amount" id="movingReadyAmount">0원</div>
         <div class="hero-caption" id="movingCaption">목표 예산과 예상 비용을 입력하면 부족액을 계산해요.</div>
         <div class="status-pill" id="movingStatus">확인 필요</div>
@@ -898,52 +898,73 @@
 
       <div class="mini-summary-grid">
         <div class="mini-summary-card">
-          <div class="mini-summary-label">목표 이사 예산</div>
+          <div class="mini-summary-label">새 집 목표 보증금</div>
           <div class="mini-summary-value" id="movingBudgetView">0원</div>
         </div>
         <div class="mini-summary-card">
-          <div class="mini-summary-label">예상 이사비용</div>
+          <div class="mini-summary-label">부대비용 차감액</div>
           <div class="mini-summary-value" id="movingCostView">0원</div>
         </div>
         <div class="mini-summary-card">
-          <div class="mini-summary-label">예산 대비 차이</div>
+          <div class="mini-summary-label">보증금만 부족/여유</div>
           <div class="mini-summary-value" id="movingBudgetDiffView">0원</div>
         </div>
         <div class="mini-summary-card">
-          <div class="mini-summary-label">준비금 부족/여유</div>
+          <div class="mini-summary-label">부대비용 포함 최종</div>
           <div class="mini-summary-value" id="movingShortageView">0원</div>
         </div>
       </div>
 
       <div class="progress-card">
         <div class="progress-head">
-          <span>이사 준비율</span>
+          <span>전체 충당률</span>
           <span id="movingProgressLabel">0%</span>
         </div>
         <div class="bar-bg"><div class="bar-fill purple" id="movingProgressBar"></div></div>
       </div>
 
-      <h2 class="section-title">목표 예산</h2>
-      <p class="section-desc">전체 이사에 쓸 수 있는 최대 예산입니다.</p>
+      <h2 class="section-title">전세 자금 기준</h2>
+      <p class="section-desc">대출금과 기존 보증금은 ‘이미 확보된 전세 자금’으로 보고, 새 집 목표 보증금과 비교합니다.</p>
       <div class="list-card">
         <div class="money-row">
           <div>
-            <div class="row-label">이사 목표 예산</div>
-            <div class="row-helper">보증금 추가분·이사비·입주비 포함</div>
+            <div class="row-label">대출금</div>
+            <div class="row-helper">현재 확보된 대출 자금</div>
+          </div>
+          <input class="money-input" id="currentLoan" inputmode="numeric" data-money />
+        </div>
+        <div class="money-row">
+          <div>
+            <div class="row-label">기존 보증금</div>
+            <div class="row-helper">현재 들어가 있는 내 보증금</div>
+          </div>
+          <input class="money-input" id="currentDeposit" inputmode="numeric" data-money />
+        </div>
+        <div class="money-row">
+          <div>
+            <div class="row-label">새 집 목표 보증금</div>
+            <div class="row-helper">예: 150,000,000원</div>
           </div>
           <input class="money-input" id="movingBudget" inputmode="numeric" data-money />
         </div>
       </div>
 
       <h2 class="section-title">자동 적금 계산</h2>
-      <p class="section-desc">현재 누적금액과 매달 납입액을 기준으로 이사 준비금을 자동 반영합니다.</p>
+      <p class="section-desc">현재 누적금액은 오늘 기준 부족액에 반영하고, 매달 납입액은 이사 목표월까지의 미래 예상금액으로 따로 계산합니다.</p>
       <div class="list-card">
         <div class="money-row">
           <div>
             <div class="row-label">기준월</div>
-            <div class="row-helper">현재 720만 원 기준 월</div>
+            <div class="row-helper">현재 720만 원을 확인한 월</div>
           </div>
           <input class="money-input" id="autoSavingBaseMonth" type="month" />
+        </div>
+        <div class="money-row">
+          <div>
+            <div class="row-label">이사 목표월</div>
+            <div class="row-helper">미래 예상 적금 계산용</div>
+          </div>
+          <input class="money-input" id="movingTargetMonth" type="month" />
         </div>
         <div class="money-row">
           <div>
@@ -973,13 +994,13 @@
           <div class="mini-summary-value" id="autoSavingMonthlyView">0원</div>
         </div>
         <div class="mini-summary-card">
-          <div class="mini-summary-label">기준월 이후 반영</div>
+          <div class="mini-summary-label">목표월까지 반영</div>
           <div class="mini-summary-value" id="autoSavingMonthsView">0개월</div>
         </div>
       </div>
 
       <h2 class="section-title">기타 준비금</h2>
-      <p class="section-desc">자동 적금 외에 비상금, 따로 모아둔 현금, 이사 전용 통장이 있으면 추가하세요.</p>
+      <p class="section-desc">자동 적금 외에 비상금, 따로 모아둔 현금, 이사 전용 통장이 있으면 추가하세요. 금액을 입력하는 즉시 비용 차감 후 금액에 반영됩니다.</p>
       <div class="add-card">
         <div class="add-grid">
           <input class="soft-input" id="savingName" placeholder="항목명 예: 이사 적금" />
@@ -990,7 +1011,7 @@
       <div class="moving-list" id="savingList"></div>
 
       <h2 class="section-title">예상 이사비용</h2>
-      <p class="section-desc">계약금, 중개보수, 이사비, 청소비처럼 나갈 금액을 적어두세요.</p>
+      <p class="section-desc">중개보수, 이사비, 청소비처럼 보증금 외에 실제로 빠질 금액을 적어두세요. 이 금액을 입력하면 ‘부대비용 포함 최종’ 금액에서 차감됩니다.</p>
       <div class="add-card">
         <div class="add-grid">
           <input class="soft-input" id="movingCostName" placeholder="항목명 예: 이사비" />
@@ -1051,7 +1072,7 @@
   <div class="toast" id="toast">완료되었습니다.</div>
 
   <script>
-    const STORAGE_KEY = "soloTossStyleBudgetAppV3AutoSaving";
+    const STORAGE_KEY = "soloTossStyleBudgetAppV4CurrentVsProjection";
 
     const defaultState = {
       income: 2482420,
@@ -1060,8 +1081,11 @@
       subscriptions: 60000,
       catBudget: 150000,
       daysLeft: 30,
-      movingBudget: 20000000,
+      currentLoan: 111600000,
+      currentDeposit: 28400000,
+      movingBudget: 150000000,
       autoSavingBaseMonth: "2026-05",
+      movingTargetMonth: "2027-01",
       autoSavingBaseAmount: 7200000,
       autoSavingMonthly1: 1000000,
       autoSavingMonthly2: 300000,
@@ -1070,7 +1094,6 @@
       ],
       movingSavings: [],
       movingCosts: [
-        { name: "보증금/추가 자금", amount: 0 },
         { name: "중개보수", amount: 0 },
         { name: "이사비", amount: 0 },
         { name: "청소/입주비", amount: 0 }
@@ -1127,11 +1150,12 @@
     }
 
     function setInputs() {
-      ["income", "saving", "fixed", "subscriptions", "catBudget", "movingBudget", "autoSavingBaseAmount", "autoSavingMonthly1", "autoSavingMonthly2"].forEach((id) => {
+      ["income", "saving", "fixed", "subscriptions", "catBudget", "currentLoan", "currentDeposit", "movingBudget", "autoSavingBaseAmount", "autoSavingMonthly1", "autoSavingMonthly2"].forEach((id) => {
         $(id).value = Number(state[id] || 0).toLocaleString("ko-KR");
       });
       $("daysLeft").value = state.daysLeft;
       $("autoSavingBaseMonth").value = state.autoSavingBaseMonth || "2026-05";
+      $("movingTargetMonth").value = state.movingTargetMonth || "2027-01";
     }
 
     function syncInputs() {
@@ -1141,8 +1165,11 @@
       state.subscriptions = parseNumber($("subscriptions").value);
       state.catBudget = parseNumber($("catBudget").value);
       state.daysLeft = Math.max(1, parseNumber($("daysLeft").value));
+      state.currentLoan = parseNumber($("currentLoan").value);
+      state.currentDeposit = parseNumber($("currentDeposit").value);
       state.movingBudget = parseNumber($("movingBudget").value);
       state.autoSavingBaseMonth = $("autoSavingBaseMonth").value || "2026-05";
+      state.movingTargetMonth = $("movingTargetMonth").value || "2027-01";
       state.autoSavingBaseAmount = parseNumber($("autoSavingBaseAmount").value);
       state.autoSavingMonthly1 = parseNumber($("autoSavingMonthly1").value);
       state.autoSavingMonthly2 = parseNumber($("autoSavingMonthly2").value);
@@ -1163,25 +1190,31 @@
 
     function getAutoSavingProjection() {
       const [baseYear, baseMonth] = String(state.autoSavingBaseMonth || "2026-05").split("-").map(Number);
-      const now = new Date();
-      const currentYear = now.getFullYear();
-      const currentMonth = now.getMonth() + 1;
-      const monthsPassed = Math.max(0, (currentYear - baseYear) * 12 + (currentMonth - baseMonth));
+      const [targetYear, targetMonth] = String(state.movingTargetMonth || state.autoSavingBaseMonth || "2026-05").split("-").map(Number);
       const monthlyTotal = (Number(state.autoSavingMonthly1) || 0) + (Number(state.autoSavingMonthly2) || 0);
-      const projectedAmount = (Number(state.autoSavingBaseAmount) || 0) + monthlyTotal * monthsPassed;
-      return { monthsPassed, monthlyTotal, projectedAmount };
+      const currentAmount = Number(state.autoSavingBaseAmount) || 0;
+      const projectionMonths = Math.max(0, (targetYear - baseYear) * 12 + (targetMonth - baseMonth));
+      const projectedAmount = currentAmount + monthlyTotal * projectionMonths;
+      return { projectionMonths, monthlyTotal, currentAmount, projectedAmount };
     }
 
     function getMovingTotals() {
       const autoSaving = getAutoSavingProjection();
-      const manualReady = sumList(state.movingSavings);
-      const ready = autoSaving.projectedAmount + manualReady;
-      const cost = sumList(state.movingCosts);
-      const baseNeed = cost > 0 ? cost : state.movingBudget;
-      const shortage = ready - baseNeed;
-      const budgetDiff = state.movingBudget - cost;
-      const progress = baseNeed > 0 ? (ready / baseNeed) * 100 : 0;
-      return { ready, cost, baseNeed, shortage, budgetDiff, progress, autoSaving, manualReady };
+      const pendingSaving = parseNumber(document.getElementById("savingAmount")?.value || 0);
+      const pendingCost = parseNumber(document.getElementById("movingCostAmount")?.value || 0);
+      const manualReady = sumList(state.movingSavings) + pendingSaving;
+      const savingsTotal = autoSaving.currentAmount + manualReady;
+      const projectedSavingsTotal = autoSaving.projectedAmount + manualReady;
+      const housingBase = (Number(state.currentLoan) || 0) + (Number(state.currentDeposit) || 0);
+      const ready = housingBase + savingsTotal;
+      const projectedReady = housingBase + projectedSavingsTotal;
+      const cost = sumList(state.movingCosts) + pendingCost;
+      const requiredTotal = (Number(state.movingBudget) || 0) + cost;
+      const netAfterCost = ready - requiredTotal;
+      const projectedNetAfterCost = projectedReady - requiredTotal;
+      const budgetDiff = state.movingBudget - ready;
+      const progress = requiredTotal > 0 ? (ready / requiredTotal) * 100 : 0;
+      return { ready, projectedReady, cost, requiredTotal, housingBase, savingsTotal, projectedSavingsTotal, netAfterCost, projectedNetAfterCost, budgetDiff, progress, autoSaving, manualReady, pendingSaving, pendingCost };
     }
 
     function update() {
@@ -1196,9 +1229,9 @@
       $("savingRate").textContent = percent(totals.savingRate);
       $("fixedTotalHome").textContent = won(totals.fixedTotal);
       $("movingReadyHome").textContent = won(moving.ready);
-      $("movingShortageHome").textContent = moving.shortage >= 0
-        ? `예상 기준 ${won(moving.shortage)} 여유가 있어요.`
-        : `예상 기준 ${won(Math.abs(moving.shortage))} 부족해요.`;
+      $("movingShortageHome").textContent = moving.netAfterCost >= 0
+        ? `새 집 보증금·부대비용 차감 후 ${won(moving.netAfterCost)} 남아요.`
+        : `새 집 보증금·부대비용 기준 ${won(Math.abs(moving.netAfterCost))} 부족해요.`;
 
       updateStatus(totals);
       updateMovingStatus(moving);
@@ -1236,36 +1269,26 @@
       $("movingReadyAmount").textContent = won(moving.ready);
       $("movingBudgetView").textContent = won(state.movingBudget);
       $("movingCostView").textContent = won(moving.cost);
-      $("movingBudgetDiffView").textContent = moving.cost === 0 ? "입력 필요" : won(moving.budgetDiff);
-      $("movingShortageView").textContent = moving.shortage >= 0 ? `${won(moving.shortage)} 여유` : `${won(Math.abs(moving.shortage))} 부족`;
+      $("movingBudgetDiffView").textContent = moving.budgetDiff > 0
+        ? `${won(moving.budgetDiff)} 부족`
+        : `${won(Math.abs(moving.budgetDiff))} 초과 확보`;
+      $("movingShortageView").textContent = moving.netAfterCost >= 0
+        ? `${won(moving.netAfterCost)} 남음`
+        : `${won(Math.abs(moving.netAfterCost))} 부족`;
       $("movingProgressLabel").textContent = percent(Math.min(moving.progress, 999));
       $("movingProgressBar").style.width = `${Math.min(Math.max(moving.progress, 0), 100)}%`;
       $("autoSavingMonthlyView").textContent = won(moving.autoSaving.monthlyTotal);
-      $("autoSavingMonthsView").textContent = `${moving.autoSaving.monthsPassed}개월`;
+      $("autoSavingMonthsView").textContent = `${moving.autoSaving.projectionMonths}개월`;
 
-      if (moving.cost === 0 && moving.ready === 0) {
-        status.textContent = "입력 필요";
-        status.classList.add("warn");
-        $("movingCaption").textContent = "적금 현황과 예상 이사비용을 입력해 주세요.";
-        return;
-      }
-
-      if (moving.cost > state.movingBudget && state.movingBudget > 0) {
-        status.textContent = "예산 초과";
+      if (moving.netAfterCost < 0) {
+        status.textContent = "추가 자금 필요";
         status.classList.add("bad");
-        $("movingCaption").textContent = `예상 이사비용이 목표 예산보다 ${won(Math.abs(moving.budgetDiff))} 높아요.`;
+        $("movingCaption").textContent = `새 집 보증금과 부대비용 기준 ${won(Math.abs(moving.netAfterCost))} 부족해요.`;
         return;
       }
 
-      if (moving.shortage < 0) {
-        status.textContent = "준비 중";
-        status.classList.add("warn");
-        $("movingCaption").textContent = `현재 기준 ${won(Math.abs(moving.shortage))}을 더 모으면 돼요.`;
-        return;
-      }
-
-      status.textContent = "준비 완료";
-      $("movingCaption").textContent = `현재 기준 ${won(moving.shortage)} 여유가 있어요.`;
+      status.textContent = "이사 가능";
+      $("movingCaption").textContent = `새 집 보증금과 부대비용을 차감한 뒤 ${won(moving.netAfterCost)} 남아요.`;
     }
 
     function renderExpenses() {
@@ -1388,19 +1411,51 @@
       const movingCosts = state.movingCosts.length
         ? state.movingCosts.map((item) => `- ${item.name || "이름 없음"}: ${won(item.amount)}`).join("\n")
         : "- 예상 비용 없음";
-      const movingShortageText = moving.shortage >= 0 ? `${won(moving.shortage)} 여유` : `${won(Math.abs(moving.shortage))} 부족`;
-      const movingBudgetDiffText = moving.cost === 0 ? "예상 비용 입력 필요" : (moving.budgetDiff >= 0 ? `${won(moving.budgetDiff)} 예산 내` : `${won(Math.abs(moving.budgetDiff))} 예산 초과`);
+      const movingNetText = moving.netAfterCost >= 0 ? `${won(moving.netAfterCost)} 남음` : `${won(Math.abs(moving.netAfterCost))} 부족`;
+      const movingBudgetDiffText = moving.budgetDiff > 0 ? `${won(moving.budgetDiff)} 부족` : `${won(Math.abs(moving.budgetDiff))} 초과 확보`;
 
-      $("copyBox").textContent = `[이번 달 예산 요약]\n\n세후 월급: ${won(state.income)}\n목표 저축: ${won(state.saving)}\n기본 고정비: ${won(state.fixed)}\n구독료: ${won(state.subscriptions)}\n고양이 예산: ${won(state.catBudget)}\n\n추가 고정지출\n${extra}\n\n고정비 합계: ${won(totals.fixedTotal)}\n한 달 생활비: ${won(totals.monthlySpendable)}\n하루 사용 가능 금액: ${won(totals.dailySpendable)}\n저축률: ${percent(totals.savingRate)}\n\n[이사 준비금 요약]\n\n목표 이사 예산: ${won(state.movingBudget)}\n현재 준비금: ${won(moving.ready)}\n예상 이사비용: ${won(moving.cost)}\n예산 대비 차이: ${movingBudgetDiffText}\n준비금 기준: ${movingShortageText}\n준비율: ${percent(moving.progress)}\n\n자동 적금 계산
+      $("copyBox").textContent = `[이번 달 예산 요약]
+
+세후 월급: ${won(state.income)}
+목표 저축: ${won(state.saving)}
+기본 고정비: ${won(state.fixed)}
+구독료: ${won(state.subscriptions)}
+고양이 예산: ${won(state.catBudget)}
+
+추가 고정지출
+${extra}
+
+고정비 합계: ${won(totals.fixedTotal)}
+한 달 생활비: ${won(totals.monthlySpendable)}
+하루 사용 가능 금액: ${won(totals.dailySpendable)}
+저축률: ${percent(totals.savingRate)}
+
+[이사 준비금 요약]
+
+새 집 목표 보증금: ${won(state.movingBudget)}
+현재 확보 가능 총자금: ${won(moving.ready)}
+- 대출금+기존 보증금: ${won(moving.housingBase)}
+- 오늘 기준 적금/기타 준비금: ${won(moving.savingsTotal)}
+중개비·이사비 등 부대비용: ${won(moving.cost)}
+현재 기준 최종 남음/부족: ${movingNetText}
+목표월 예상 총자금: ${won(moving.projectedReady)}
+목표월 예상 남음/부족: ${moving.projectedNetAfterCost >= 0 ? `${won(moving.projectedNetAfterCost)} 남음` : `${won(Math.abs(moving.projectedNetAfterCost))} 부족`}
+전체 충당률: ${percent(moving.progress)}
+
+자동 적금 계산
 - 기준월: ${state.autoSavingBaseMonth}
-- 기준월 누적금액: ${won(state.autoSavingBaseAmount)}
+- 이사 목표월: ${state.movingTargetMonth}
+- 오늘 기준 적금잔액: ${won(state.autoSavingBaseAmount)}
 - 1적금 월납입: ${won(state.autoSavingMonthly1)}
 - 2적금 월납입: ${won(state.autoSavingMonthly2)}
 - 매달 자동 적립액: ${won(moving.autoSaving.monthlyTotal)}
-- 기준월 이후 반영: ${moving.autoSaving.monthsPassed}개월
+- 목표월까지 반영: ${moving.autoSaving.projectionMonths}개월
 
 기타 준비금
-${movingSavings}\n\n예상 이사비용\n${movingCosts}`;
+${movingSavings}
+
+예상 이사비용
+${movingCosts}`;
     }
 
     function addExpense() {
@@ -1484,14 +1539,17 @@ ${movingSavings}\n\n예상 이사비용\n${movingCosts}`;
 
     $("daysLeft").addEventListener("input", update);
     $("autoSavingBaseMonth").addEventListener("input", update);
+    $("movingTargetMonth").addEventListener("input", update);
     $("expenseAmount").addEventListener("input", (event) => {
       event.target.value = formatInput(event.target.value);
     });
     $("savingAmount").addEventListener("input", (event) => {
       event.target.value = formatInput(event.target.value);
+      update();
     });
     $("movingCostAmount").addEventListener("input", (event) => {
       event.target.value = formatInput(event.target.value);
+      update();
     });
     $("addExpenseBtn").addEventListener("click", addExpense);
     $("addSavingBtn").addEventListener("click", () => addMovingItem("saving"));
